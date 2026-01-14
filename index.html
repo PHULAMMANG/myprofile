@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tien | Quản trị Mạng & IT Helpdesk</title>
+    <meta name="description" content="Chuyên gia Quản trị Mạng và Hỗ trợ IT">
+    <meta name="keywords" content="quản trị mạng, network admin, it helpdesk, hỗ trợ it, tien portfolio">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+    <link rel="stylesheet" href="css/portfolio.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.7.1/dist/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.7.1/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/split-type"></script>
+    <style>
+        /* Thêm CSS này vào cuối file portfolio.css hoặc trong thẻ <style> trong <head> */
+
+        /* Căn thẳng trái hoàn toàn cho phần intro */
+        .hero-content .intro-text {
+            text-align: left !important;
+            align-items: flex-start !important;
+            justify-content: flex-start !important;
+            width: 100%;
+        }
+
+        /* Loại bỏ mọi margin/padding gây thụt lề */
+        .greeting,
+        .glitch-text,
+        .profession {
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            text-align: left !important;
+            display: block;
+            width: 100%;
+        }
+
+        /* Khoảng cách đều giữa 3 dòng */
+        .greeting {
+            margin-bottom: 24px; /* Khoảng cách từ "Xin chào..." đến "Tien" */
+        }
+
+        .glitch-text {
+            margin-bottom: 24px; /* Khoảng cách từ "Tien" đến profession */
+        }
+
+        .profession {
+            margin-bottom: 40px; /* Khoảng cách từ profession đến subtitle */
+            display: flex;
+            align-items: center;
+        }
+
+        /* Con trỏ sát chữ hơn (giảm khoảng cách) */
+        .typewriter-cursor {
+            margin-left: 2px !important; /* Sát hơn nữa, bạn có thể giảm xuống 1px hoặc 0 nếu muốn dính sát */
+            font-size: 1em;
+        }
+
+        /* Đảm bảo profession không bị lệch do flex */
+        .profession > span.typewriter-text {
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="bg"></canvas>
+
+    <main class="content">
+        <nav class="glass-nav">
+            <div class="logo">
+                <span class="text-3d">Huỳnh Gia Phú</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Trang Chủ</a></li>
+                <li><a href="#work">Dự Án</a></li>
+                <li><a href="#skills">Kỹ Năng</a></li>
+                <li><a href="#contact">Liên Hệ</a></li>
+            </ul>
+        </nav>
+
+        <section id="home" class="hero">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="intro-text">
+                        <span class="greeting">Xin chào, tôi là</span>
+                        <h1 class="glitch-text">Huỳnh Gia Phú</h1>
+                        <h2 class="profession">
+                            <span class="typewriter-text">Network Admin</span>
+                        </h2>
+                        <p class="hero-subtitle">Tôi chuyên quản lý hệ thống mạng doanh nghiệp, giám sát server và hỗ trợ kỹ thuật IT. Đảm bảo hệ thống hoạt động ổn định, an toàn và hỗ trợ người dùng nhanh chóng.</p>
+                    </div>
+                    <div class="hero-actions">
+                        <div class="cta-container">
+                            <a href="#work" class="cta-button primary">Xem Dự Án</a>
+                            <a href="#contact" class="cta-button secondary">Liên Hệ Ngay</a>
+                        </div>
+                        <div class="social-links">
+                            <a href="#" class="social-icon" aria-label="GitHub"><i class="fab fa-github"></i><span class="tooltip">GitHub</span></a>
+                            <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i><span class="tooltip">LinkedIn</span></a>
+                            <a href="#" class="social-icon" aria-label="Twitter"><i class="fab fa-twitter"></i><span class="tooltip">Twitter</span></a>
+                            <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i><span class="tooltip">Instagram</span></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="avatar-frame">
+                        <div class="avatar-container">
+                            <img src="tiendev.jpg" alt="Tien" class="avatar-image">
+                        </div>
+                        <div class="avatar-backdrop"></div>
+                    </div>
+                    <div class="floating-elements">
+                        <svg class="connection-lines" viewBox="0 0 400 400" preserveAspectRatio="none"></svg>
+                        <div class="tech-stack">
+                            <span class="tech-item" data-index="0">Cisco</span>
+                            <span class="tech-item" data-index="1">Windows Server</span>
+                            <span class="tech-item" data-index="2">Linux</span>
+                            <span class="tech-item" data-index="3">VMware</span>
+                            <span class="tech-item" data-index="4">PRTG</span>
+                            <span class="tech-item" data-index="5">Wireshark</span>
+                            <span class="tech-item" data-index="6">pfSense</span>
+                            <span class="tech-item" data-index="7">Active Directory</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <span class="scroll-text">Cuộn để khám phá</span>
+                <div class="scroll-line-container">
+                    <div class="scroll-line"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="work" class="featured-projects">
+            <div class="section-header">
+                <span class="section-subtitle">Dự Án Nổi Bật</span>
+                <h2 class="section-title">Các Dự Án Gần Đây</h2>
+                <p class="section-description">Một số dự án thực tế tôi đã thực hiện trong lĩnh vực quản trị mạng và hỗ trợ IT</p>
+            </div>
+
+            <div class="projects-grid">
+                <article class="project-card">
+                    <div class="project-card-inner">
+                        <figure class="project-media">
+                            <img src="project1.jpg" alt="Cấu hình mạng Cisco" loading="lazy">
+                            <div class="project-overlay">
+                                <div class="project-overlay-content">
+                                    <div class="project-category">Networking</div>
+                                    <div class="project-actions">
+                                        <a href="#" class="project-action-btn"><i class="fas fa-external-link-alt"></i></a>
+                                        <a href="#" class="project-action-btn"><i class="fab fa-github"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </figure>
+                        <div class="project-content">
+                            <div class="project-tags">
+                                <span class="tag">Cisco</span>
+                                <span class="tag">VLAN</span>
+                                <span class="tag">Firewall</span>
+                            </div>
+                            <h3 class="project-title">Triển khai mạng doanh nghiệp</h3>
+                            <p class="project-description">Thiết kế và cấu hình hệ thống mạng LAN/WAN với Cisco Router/Switch và pfSense Firewall cho công ty 200+ nhân viên.</p>
+                            <div class="project-links">
+                                <a href="#" class="project-link primary"><span>Live Demo</span><i class="fas fa-arrow-right"></i></a>
+                                <a href="#" class="project-link secondary"><span>Source Code</span><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-card-inner">
+                        <figure class="project-media">
+                            <img src="project2.jpg" alt="Giám sát hệ thống" loading="lazy">
+                            <div class="project-overlay">
+                                <div class="project-overlay-content">
+                                    <div class="project-category">Monitoring</div>
+                                    <div class="project-actions">
+                                        <a href="#" class="project-action-btn"><i class="fas fa-external-link-alt"></i></a>
+                                        <a href="#" class="project-action-btn"><i class="fab fa-github"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </figure>
+                        <div class="project-content">
+                            <div class="project-tags">
+                                <span class="tag">PRTG</span>
+                                <span class="tag">Zabbix</span>
+                                <span class="tag">Alert</span>
+                            </div>
+                            <h3 class="project-title">Hệ thống giám sát mạng</h3>
+                            <p class="project-description">Triển khai PRTG và Zabbix để giám sát realtime server, bandwidth và gửi cảnh báo tự động.</p>
+                            <div class="project-links">
+                                <a href="#" class="project-link primary"><span>Live Demo</span><i class="fas fa-arrow-right"></i></a>
+                                <a href="#" class="project-link secondary"><span>Source Code</span><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-card-inner">
+                        <figure class="project-media">
+                            <img src="project3.jpg" alt="Helpdesk system" loading="lazy">
+                            <div class="project-overlay">
+                                <div class="project-overlay-content">
+                                    <div class="project-category">Support</div>
+                                    <div class="project-actions">
+                                        <a href="#" class="project-action-btn"><i class="fas fa-external-link-alt"></i></a>
+                                        <a href="#" class="project-action-btn"><i class="fab fa-github"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </figure>
+                        <div class="project-content">
+                            <div class="project-tags">
+                                <span class="tag">Zendesk</span>
+                                <span class="tag">Remote</span>
+                                <span class="tag">Ticket</span>
+                            </div>
+                            <h3 class="project-title">Quy trình IT Helpdesk</h3>
+                            <p class="project-description">Xây dựng hệ thống ticket, remote support và đào tạo người dùng để giảm thời gian xử lý sự cố.</p>
+                            <div class="project-links">
+                                <a href="#" class="project-link primary"><span>Live Demo</span><i class="fas fa-arrow-right"></i></a>
+                                <a href="#" class="project-link secondary"><span>Source Code</span><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="skills" class="skills-section" data-scroll-section>
+            <div class="section-header">
+                <div class="header-content">
+                    <span class="section-subtitle">Kỹ Năng & Chuyên Môn</span>
+                    <h2 class="section-title">Những Gì Tôi Thành Thạo</h2>
+                    <p class="section-description">Kinh nghiệm thực tế trong quản trị mạng và hỗ trợ kỹ thuật IT</p>
+                </div>
+            </div>
+
+            <div class="skills-grid">
+                <div class="skill-category" data-scroll="fade-up">
+                    <h3 class="category-title">Networking</h3>
+                    <div class="skill-items">
+                        <div class="skill-item"><i class="fas fa-network-wired"></i><span>Cisco Router/Switch</span></div>
+                        <div class="skill-item"><i class="fas fa-firewall"></i><span>Firewall (pfSense, FortiGate)</span></div>
+                        <div class="skill-item"><i class="fas fa-wifi"></i><span>Wireless LAN</span></div>
+                        <div class="skill-item"><i class="fas fa-exchange-alt"></i><span>VLAN & Subnetting</span></div>
+                        <div class="skill-item"><i class="fas fa-shield-alt"></i><span>VPN (OpenVPN, IPsec)</span></div>
+                        <div class="skill-item"><i class="fas fa-search-dollar"></i><span>Wireshark & Packet Analysis</span></div>
+                    </div>
+                </div>
+
+                <div class="skill-category" data-scroll="fade-up" data-scroll-delay="0.1">
+                    <h3 class="category-title">System Administration</h3>
+                    <div class="skill-items">
+                        <div class="skill-item"><i class="fab fa-windows"></i><span>Windows Server</span></div>
+                        <div class="skill-item"><i class="fab fa-linux"></i><span>Linux (Ubuntu, CentOS)</span></div>
+                        <div class="skill-item"><i class="fas fa-users-cog"></i><span>Active Directory</span></div>
+                        <div class="skill-item"><i class="fas fa-server"></i><span>Domain Controller</span></div>
+                        <div class="skill-item"><i class="fas fa-desktop"></i><span>Group Policy (GPO)</span></div>
+                        <div class="skill-item"><i class="fas fa-cloud"></i><span>Microsoft 365 Admin</span></div>
+                    </div>
+                </div>
+
+                <div class="skill-category" data-scroll="fade-up" data-scroll-delay="0.2">
+                    <h3 class="category-title">Virtualization</h3>
+                    <div class="skill-items">
+                        <div class="skill-item"><i class="fas fa-cubes"></i><span>VMware ESXi/vSphere</span></div>
+                        <div class="skill-item"><i class="fas fa-server"></i><span>Hyper-V</span></div>
+                        <div class="skill-item"><i class="fas fa-box"></i><span>Proxmox VE</span></div>
+                    </div>
+                </div>
+
+                <div class="skill-category" data-scroll="fade-up" data-scroll-delay="0.3">
+                    <h3 class="category-title">Monitoring & Tools</h3>
+                    <div class="skill-items">
+                        <div class="skill-item"><i class="fas fa-chart-line"></i><span>PRTG Network Monitor</span></div>
+                        <div class="skill-item"><i class="fas fa-tachometer-alt"></i><span>Zabbix</span></div>
+                        <div class="skill-item"><i class="fas fa-sun"></i><span>SolarWinds</span></div>
+                        <div class="skill-item"><i class="fas fa-eye"></i><span>Nagios</span></div>
+                    </div>
+                </div>
+
+                <div class="skill-category" data-scroll="fade-up" data-scroll-delay="0.4">
+                    <h3 class="category-title">IT Helpdesk & Support</h3>
+                    <div class="skill-items">
+                        <div class="skill-item"><i class="fas fa-headset"></i><span>Ticket System (Zendesk, Freshdesk)</span></div>
+                        <div class="skill-item"><i class="fas fa-remote-desktop"></i><span>Remote Support (TeamViewer, AnyDesk)</span></div>
+                        <div class="skill-item"><i class="fas fa-laptop-medical"></i><span>Troubleshooting PC/Laptop</span></div>
+                        <div class="skill-item"><i class="fas fa-print"></i><span>Printer & Peripheral Setup</span></div>
+                        <div class="skill-item"><i class="fas fa-user-friends"></i><span>User Training & Documentation</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact-section" data-scroll-section>
+            <div class="section-header">
+                <h2 class="section-title">Liên Hệ Với Tôi</h2>
+                <div class="section-subtitle">Sẵn sàng hỗ trợ dự án của bạn</div>
+            </div>
+
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="info-card">
+                        <div class="card-header">
+                            <div class="availability-badge">
+                                <span class="badge-dot"></span>
+                                <span class="badge-text">Sẵn sàng nhận dự án</span>
+                            </div>
+                            <h3>Hãy cùng xây dựng hệ thống ổn định</h3>
+                            <p>Liên hệ để thảo luận về nhu cầu quản trị mạng hoặc hỗ trợ IT.</p>
+                        </div>
+
+                        <div class="contact-methods">
+                            <a href="mailto:hello@tiendev.dev" class="contact-method">
+                                <div class="method-icon">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                        <path d="M22 6l-10 7L2 6"/>
+                                    </svg>
+                                </div>
+                                <div class="method-content">
+                                    <span class="method-label">Email Tôi Tại</span>
+                                    <span class="method-value">hello@tiendev.dev</span>
+                                </div>
+                            </a>
+
+                            <div class="contact-method">
+                                <div class="method-icon">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M12 22s-8-4.5-8-11.8c0-4.2 3.3-7.7 7.5-7.7s8.5 3.5 8.5 7.7c0 7.3-8 11.8-8 11.8z"/>
+                                        <circle cx="12" cy="10" r="3"/>
+                                    </svg>
+                                </div>
+                                <div class="method-content">
+                                    <span class="method-label">Dựa Tại</span>
+                                    <span class="method-value">Ho Chi Minh City, Vietnam</span>
+                                </div>
+                            </div>
+
+                            <div class="contact-method">
+                                <div class="method-icon">
+                                    <svg viewBox="0 0 24 24">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <path d="M12 6v6l4 2"/>
+                                    </svg>
+                                </div>
+                                <div class="method-content">
+                                    <span class="method-label">Thời Gian Phản Hồi</span>
+                                    <span class="method-value">Trong vòng 24-48 giờ</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="social-section">
+                            <h4>Kết Nối Với Tôi Trên</h4>
+                            <div class="social-grid">
+                                <a href="https://github.com/tiendev" class="social-item" target="_blank" rel="noopener">
+                                    <svg class="social-icon" viewBox="0 0 24 24">
+                                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+                                    </svg>
+                                    <span>GitHub</span>
+                                </a>
+                                <a href="https://linkedin.com/in/tiendev" class="social-item" target="_blank" rel="noopener">
+                                    <svg class="social-icon" viewBox="0 0 24 24">
+                                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/>
+                                        <circle cx="4" cy="4" r="2"/>
+                                    </svg>
+                                    <span>LinkedIn</span>
+                                </a>
+                                <a href="https://twitter.com/tiendev" class="social-item" target="_blank" rel="noopener">
+                                    <svg class="social-icon" viewBox="0 0 24 24">
+                                        <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/>
+                                    </svg>
+                                    <span>Twitter</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form-container">
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-header">
+                            <h3>Gửi Tin Nhắn Cho Tôi</h3>
+                            <p>Điền form bên dưới và tôi sẽ phản hồi sớm nhất có thể</p>
+                        </div>
+
+                        <div class="form-body">
+                            <div class="input-group">
+                                <input type="text" id="name" name="name" required class="form-input" placeholder=" ">
+                                <label for="name" class="form-label">Tên Của Bạn</label>
+                                <div class="input-line"></div>
+                            </div>
+
+                            <div class="input-group">
+                                <input type="email" id="email" name="email" required class="form-input" placeholder=" ">
+                                <label for="email" class="form-label">Email Của Bạn</label>
+                                <div class="input-line"></div>
+                            </div>
+
+                            <div class="input-group">
+                                <input type="text" id="subject" name="subject" required class="form-input" placeholder=" ">
+                                <label for="subject" class="form-label">Chủ Đề</label>
+                                <div class="input-line"></div>
+                            </div>
+
+                            <div class="input-group">
+                                <textarea id="message" name="message" required class="form-input" rows="5" placeholder=" "></textarea>
+                                <label for="message" class="form-label">Tin Nhắn Của Bạn</label>
+                                <div class="input-line"></div>
+                            </div>
+
+                            <button type="submit" class="submit-btn">
+                                <span class="btn-text">Gửi Tin Nhắn</span>
+                                <span class="btn-icon">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+                                    </svg>
+                                </span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer-section" data-scroll-section>
+            <div class="footer-content">
+                <div class="footer-branding">
+                    <div class="brand">
+                        <svg class="brand-icon" viewBox="0 0 24 24">
+                            <path d="M13 2l-10 12h9l-1 8 10-12h-9l1-8z"/>
+                        </svg>
+                        <span class="brand-name">Huynh Gia Phu</span>
+                    </div>
+                    <p class="brand-tagline">Quản trị mạng & hỗ trợ IT chuyên nghiệp</p>
+                </div>
+
+                <div class="footer-navigation">
+                    <div class="footer-section">
+                        <h4>Điều Hướng</h4>
+                        <nav class="footer-nav">
+                            <a href="#home">Trang Chủ</a>
+                            <a href="#work">Dự Án</a>
+                            <a href="#skills">Kỹ Năng</a>
+                            <a href="#contact">Liên Hệ</a>
+                        </nav>
+                    </div>
+
+                    <div class="footer-section">
+                        <h4>Mạng Xã Hội</h4>
+                        <nav class="footer-social">
+                            <a href="https://github.com/tiendev" target="_blank" rel="noopener">
+                                GitHub
+                                <svg class="link-icon" viewBox="0 0 24 24">
+                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/>
+                                </svg>
+                            </a>
+                            <a href="https://linkedin.com/in/tiendev" target="_blank" rel="noopener">
+                                LinkedIn
+                                <svg class="link-icon" viewBox="0 0 24 24">
+                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/>
+                                </svg>
+                            </a>
+                            <a href="https://twitter.com/tiendev" target="_blank" rel="noopener">
+                                Twitter
+                                <svg class="link-icon" viewBox="0 0 24 24">
+                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/>
+                                </svg>
+                            </a>
+                        </nav>
+                    </div>
+
+                    <div class="footer-section">
+                        <h4>Liên Hệ</h4>
+                        <address class="footer-contact">
+                            <a href="mailto:hello@tiendev.dev">hello@tiendev.dev</a>
+                            <p>Ho Chi Minh City, Vietnam</p>
+                        </address>
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    <div class="copyright">
+                        <p>&copy; 2026 Huynh Gia Phu. All rights reserved.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-background">
+                <div class="background-pattern"></div>
+                <div class="background-gradient"></div>
+            </div>
+        </footer>
+    </main>
+
+    <div class="cursor" aria-hidden="true">
+        <div class="cursor-dot"></div>
+        <div class="cursor-circle"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@0.2.24/bundled/lenis.min.js"></script>
+    <script src="js/portfolio.js"></script>
+    <script src="js/scroll.js"></script>
+</body>
+</html>
